@@ -7,9 +7,10 @@ from ui import (
     prompt_player_name,
     slider_value_from_x,
 )
-
 COMPANY_NAME = "Hermes"
-EASTER_EGG_NAMES = {"placeholder"}
+EASTER_EGG_NAMES = {
+    "yipstein": "chinese",
+}
 
 
 def main(stdscr):
@@ -24,10 +25,11 @@ def main(stdscr):
     curses.init_pair(2, curses.COLOR_WHITE, -1)  # empty revealed
     curses.init_pair(3, curses.COLOR_RED, -1)    # mine
     curses.init_pair(4, curses.COLOR_YELLOW, -1) # flag
-    curses.init_pair(5, curses.COLOR_CYAN, -1)   # easter egg header
+    curses.init_pair(5, curses.COLOR_CYAN, -1)  # ad text
 
     player_name = prompt_player_name(stdscr, COMPANY_NAME)
-    easter_egg = player_name.strip().lower() in EASTER_EGG_NAMES
+    _name_lower = player_name.strip().lower()
+    easter_egg_name = EASTER_EGG_NAMES.get(_name_lower)
     current_difficulty = "medium"
     height, width, mines = settings_for_difficulty(current_difficulty)
     mines = clamp_mines(height, mines)
@@ -41,7 +43,7 @@ def main(stdscr):
         player_name=player_name,
         company_name=COMPANY_NAME,
         show_slider=False,
-        highlight_header=easter_egg,
+        easter_egg_name=easter_egg_name,
     )
 
     while True:
@@ -72,7 +74,7 @@ def main(stdscr):
                     player_name=player_name,
                     company_name=COMPANY_NAME,
                     show_slider=True,
-                    highlight_header=easter_egg,
+                    easter_egg_name=easter_egg_name,
                 )
                 continue
             coords = coords_from_mouse(mx, my)
@@ -121,7 +123,7 @@ def main(stdscr):
             player_name=player_name,
             company_name=COMPANY_NAME,
             show_slider=(current_difficulty == "custom"),
-            highlight_header=easter_egg,
+            easter_egg_name=easter_egg_name,
         )
 
 
