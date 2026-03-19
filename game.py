@@ -142,17 +142,10 @@ class Minesweeper:
             return
         for row in range(self.height):
             for col in range(self.width):
+                # If there's a non-mine cell that hasn't been revealed, we haven't won yet.
                 if self.board[row][col] != -1 and not self.revealed[row][col]:
                     return
-                if self.flags[row][col] and self.board[row][col] != -1:
-                    return
-        flagged_mines = 0
-        for row in range(self.height):
-            for col in range(self.width):
-                if self.flags[row][col] and self.board[row][col] == -1:
-                    flagged_mines += 1
-        if flagged_mines != self.actual_mines_count:
-            return
+        
         self.game_over = True
         self.won = True
         if self.end_time is None:
